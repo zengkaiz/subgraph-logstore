@@ -1,0 +1,8 @@
+{
+  "sepolia": {
+    "LogStore": {
+      "address": "0x9D43FE42F588f3fD79ed82a4d56abF6FA499C8fe",
+      "startBlock": 9687217
+    }
+  }
+}

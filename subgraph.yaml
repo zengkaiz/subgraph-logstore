@@ -1,0 +1,53 @@
+specVersion: 1.0.0
+indexerHints:
+  prune: auto
+schema:
+  file: ./schema.graphql
+dataSources:
+  # LogStore 合约 - 日志存储
+  - kind: ethereum
+    name: LogStore
+    network: sepolia
+    source:
+      address: "0x9D43FE42F588f3fD79ed82a4d56abF6FA499C8fe"
+      abi: LogStore
+      startBlock: 9687217
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.7
+      language: wasm/assemblyscript
+      entities:
+        - LogSaved
+      abis:
+        - name: LogStore
+          file: ./abis/LogStore.json
+      eventHandlers:
+        - event: LogSaved(indexed address,string,uint256)
+          handler: handleLogSaved
+      file: ./src/log-store.ts
+
+  # RedPacket 合约 - 红包
+  - kind: ethereum
+    name: RedPacket
+    network: sepolia
+    source:
+      address: "0xb41Cb0f468878Bd64B67e69Ea9cFad76bf570c6A"
+      abi: RedPacket
+      startBlock: 9704629
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.7
+      language: wasm/assemblyscript
+      entities:
+        - RedPacketCreated
+        - RedPacketClaimed
+        - RedPacketStats
+      abis:
+        - name: RedPacket
+          file: ./abis/RedPacket.json
+      eventHandlers:
+        - event: RedPacketCreated(indexed uint256,indexed address,uint256,uint256)
+          handler: handleRedPacketCreated
+        - event: RedPacketClaimed(indexed uint256,indexed address,uint256)
+          handler: handleRedPacketClaimed
+      file: ./src/red-packet.ts

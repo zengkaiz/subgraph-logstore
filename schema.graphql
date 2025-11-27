@@ -1,0 +1,41 @@
+type LogSaved @entity(immutable: true) {
+  id: Bytes!
+  sender: Bytes!
+  encryptedContent: String!
+  timestamp: BigInt!
+  blockNumber: BigInt!
+  blockTimestamp: BigInt!
+  transactionHash: Bytes!
+}
+
+type RedPacketCreated @entity(immutable: true) {
+  id: Bytes!
+  redPacketId: BigInt!
+  creator: Bytes!
+  totalAmount: BigInt!
+  count: BigInt!
+  blockNumber: BigInt!
+  blockTimestamp: BigInt!
+  transactionHash: Bytes!
+}
+
+type RedPacketClaimed @entity(immutable: true) {
+  id: Bytes!
+  redPacketId: BigInt!
+  claimer: Bytes!
+  amount: BigInt!
+  blockNumber: BigInt!
+  blockTimestamp: BigInt!
+  transactionHash: Bytes!
+}
+
+type RedPacketStats @entity(immutable: false) {
+  id: String!
+  redPacketId: BigInt!
+  creator: Bytes!
+  totalAmount: BigInt!
+  totalCount: BigInt!
+  claimedCount: BigInt!
+  remainingAmount: BigInt!
+  claimers: [Bytes!]!
+}
